@@ -1,0 +1,10 @@
+data/DIV2K/
+data/*.zip
+*.pt
+*.pth
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.vscode/
+results/*
+!results/.gitkeep
