@@ -21,17 +21,19 @@ uploaded = st.file_uploader("Choisir une image", type=["png", "jpg", "jpeg", "we
 
 if uploaded:
     image = Image.open(uploaded).convert("RGB")
-    lr_width = max(8, image.width // scale)
-    lr_height = max(8, image.height // scale)
-    lr = image.resize((lr_width, lr_height), Image.Resampling.BICUBIC)
+    lr = image
+    output_size = (lr.width * scale, lr.height * scale)
 
     if method == "Bicubique":
-        result = lr.resize((lr_width * scale, lr_height * scale), Image.Resampling.BICUBIC)
+        result = lr.resize(output_size, Image.Resampling.BICUBIC)
     else:
         checkpoint = ROOT / "results" / "checkpoints" / f"residual_x{scale}.pt"
         if not checkpoint.exists():
-            st.warning("Le modèle residual n'est pas encore entrainé. Lancez src/train.py.")
-            result = lr.resize((lr_width * scale, lr_height * scale), Image.Resampling.BICUBIC)
+            st.warning(
+                f"Modèle absent. Entraînez-le sur Colab, téléchargez residual_x{scale}.pt "
+                "et placez-le dans results/checkpoints/."
+            )
+            result = lr.resize(output_size, Image.Resampling.BICUBIC)
         else:
             device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
             model = ResidualSuperResolution(scale).to(device)
@@ -43,6 +45,7 @@ if uploaded:
             result = TF.to_pil_image(pred)
 
     col1, col2 = st.columns(2)
-    col1.image(lr, caption=f"Entree ({lr.width} x {lr.height})", use_container_width=True)
+    col1.image(lr, caption=f"Image basse résolution ({lr.width} x {lr.height})",
+               use_container_width=True)
     col2.image(result, caption=f"Sortie {method} ({result.width} x {result.height})",
                use_container_width=True)

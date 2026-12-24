@@ -35,7 +35,14 @@ python data/download_div2k.py --train-count 300 --val-count 50
 ```
 Le script place les dossiers dans `data/DIV2K/`; l'entraînement et l'évaluation utilisent ce chemin par défaut.
 
-## Entraînement
+## Entraîner sur Google Colab (recommandé)
+1. Ouvrir le [notebook dans Google Colab](https://colab.research.google.com/github/othmaneboushabi/projet-ia-visuelle/blob/main/notebooks/01_experience_complete.ipynb).
+2. Activer un GPU T4 dans **Exécution > Modifier le type d'exécution**.
+3. Exécuter les cellules dans l'ordre et télécharger `residual_x2.pt` à la fin.
+4. Dans ce dépôt, placer le fichier téléchargé dans `results/checkpoints/residual_x2.pt`.
+5. Lancer l'application ci-dessous. Aucun entraînement local n'est nécessaire.
+
+## Entraînement local (optionnel)
 ```bash
 python src/train.py --method residual --scale 2 --epochs 30 --batch-size 8
 python src/train.py --method gan --scale 2 --epochs 30 --batch-size 8
@@ -53,4 +60,4 @@ streamlit run demo/app.py
 ```
 
 ## Colab
-Ouvrir `notebooks/01_experience_complete.ipynb`, choisir GPU T4 et executer toutes les cellules.
+Le notebook télécharge le modèle residual x2 et contient toutes les étapes d'entraînement et d'évaluation. L'application Streamlit locale charge automatiquement `results/checkpoints/residual_x2.pt`.
