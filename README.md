@@ -38,9 +38,9 @@ Le script place les dossiers dans `data/DIV2K/`; l'entraînement et l'évaluatio
 ## Entraîner sur Google Colab (recommandé)
 1. Ouvrir le [notebook dans Google Colab](https://colab.research.google.com/github/othmaneboushabi/projet-ia-visuelle/blob/main/notebooks/01_experience_complete.ipynb).
 2. Activer un GPU T4 dans **Exécution > Modifier le type d'exécution**.
-3. Exécuter les cellules dans l'ordre et télécharger `residual_x2.pt` à la fin.
-4. Dans ce dépôt, placer le fichier téléchargé dans `results/checkpoints/residual_x2.pt`.
-5. Lancer l'application ci-dessous. Aucun entraînement local n'est nécessaire.
+3. Entraîner x2 et x4 sur le GPU puis télécharger `residual_x2.pt` et `residual_x4.pt`.
+4. Placer les deux fichiers dans `results/checkpoints/` de ce dépôt.
+5. Lancer l'application ci-dessous et choisir x2 ou x4. Aucun entraînement local n'est nécessaire.
 
 ## Entraînement local (optionnel)
 ```bash
@@ -60,4 +60,4 @@ streamlit run demo/app.py
 ```
 
 ## Colab
-Le notebook télécharge le modèle residual x2 et contient toutes les étapes d'entraînement et d'évaluation. L'application Streamlit locale charge automatiquement `results/checkpoints/residual_x2.pt`.
+Le notebook télécharge les modèles residual x2 et x4 et contient les étapes d'entraînement et d'évaluation. L'application Streamlit locale charge automatiquement le fichier correspondant au facteur choisi.
