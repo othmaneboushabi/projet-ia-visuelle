@@ -140,7 +140,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--method", choices=["residual", "gan", "diffusion"], default="residual")
     parser.add_argument("--scale", type=int, choices=[2, 4], default=2)
-    parser.add_argument("--data-dir", default="data")
+    parser.add_argument("--data-dir", default="data/DIV2K")
     parser.add_argument("--output-dir", default="results/checkpoints")
     parser.add_argument("--epochs", type=int, default=30)
     parser.add_argument("--batch-size", type=int, default=8)

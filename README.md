@@ -33,6 +33,7 @@ Le script utilise DIV2K depuis Hugging Face lorsque possible.
 ```bash
 python data/download_div2k.py --train-count 300 --val-count 50
 ```
+Le script place les dossiers dans `data/DIV2K/`; l'entraînement et l'évaluation utilisent ce chemin par défaut.
 
 ## Entraînement
 ```bash

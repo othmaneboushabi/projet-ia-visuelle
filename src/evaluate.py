@@ -57,7 +57,7 @@ def diffusion_sample(model, lr, steps: int = 20, device=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--scale", type=int, choices=[2, 4], default=2)
-    parser.add_argument("--data-dir", default="data")
+    parser.add_argument("--data-dir", default="data/DIV2K")
     parser.add_argument("--checkpoints-dir", default="results/checkpoints")
     parser.add_argument("--results-dir", default="results")
     args = parser.parse_args()
